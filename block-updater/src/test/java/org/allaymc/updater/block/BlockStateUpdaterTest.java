@@ -163,4 +163,58 @@ class BlockStateUpdaterTest {
         assertFalse(states.containsKey("active"));
         assertEquals("awake", states.getString("creaking_heart_state"));
     }
+
+    @Test
+    void test1_26_60AddedProperties() {
+        var chorusPlant = BlockStateUpdaters.updateBlockState(
+                NbtMap.builder()
+                        .putString("name", "minecraft:chorus_plant")
+                        .putCompound("states", NbtMap.EMPTY)
+                        .build(),
+                BlockStateUpdater_1_26_60.INSTANCE.getVersion()
+        );
+        assertEquals("minecraft:chorus_plant", chorusPlant.getString("name"));
+        var chorusStates = chorusPlant.getCompound("states");
+        assertEquals((byte) 0, chorusStates.getByte("minecraft:connection_down"));
+        assertEquals((byte) 0, chorusStates.getByte("minecraft:connection_east"));
+        assertEquals((byte) 0, chorusStates.getByte("minecraft:connection_north"));
+        assertEquals((byte) 0, chorusStates.getByte("minecraft:connection_south"));
+        assertEquals((byte) 0, chorusStates.getByte("minecraft:connection_up"));
+        assertEquals((byte) 0, chorusStates.getByte("minecraft:connection_west"));
+
+        var fire = BlockStateUpdaters.updateBlockState(
+                NbtMap.builder()
+                        .putString("name", "minecraft:fire")
+                        .putCompound("states", NbtMap.builder()
+                                .putInt("age", 7)
+                                .build())
+                        .build(),
+                BlockStateUpdater_1_26_60.INSTANCE.getVersion()
+        );
+        assertEquals("minecraft:fire", fire.getString("name"));
+        var fireStates = fire.getCompound("states");
+        assertEquals(7, fireStates.getInt("age"));
+        assertEquals((byte) 0, fireStates.getByte("minecraft:connection_east"));
+        assertEquals((byte) 0, fireStates.getByte("minecraft:connection_north"));
+        assertEquals((byte) 0, fireStates.getByte("minecraft:connection_south"));
+        assertEquals((byte) 0, fireStates.getByte("minecraft:connection_up"));
+        assertEquals((byte) 0, fireStates.getByte("minecraft:connection_west"));
+
+        var redstoneWire = BlockStateUpdaters.updateBlockState(
+                NbtMap.builder()
+                        .putString("name", "minecraft:redstone_wire")
+                        .putCompound("states", NbtMap.builder()
+                                .putInt("redstone_signal", 15)
+                                .build())
+                        .build(),
+                BlockStateUpdater_1_26_60.INSTANCE.getVersion()
+        );
+        assertEquals("minecraft:redstone_wire", redstoneWire.getString("name"));
+        var redstoneStates = redstoneWire.getCompound("states");
+        assertEquals(15, redstoneStates.getInt("redstone_signal"));
+        assertEquals("none", redstoneStates.getString("redstone_east"));
+        assertEquals("none", redstoneStates.getString("redstone_north"));
+        assertEquals("none", redstoneStates.getString("redstone_south"));
+        assertEquals("none", redstoneStates.getString("redstone_west"));
+    }
 }

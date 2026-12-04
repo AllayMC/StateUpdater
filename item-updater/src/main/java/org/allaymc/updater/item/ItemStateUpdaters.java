@@ -48,6 +48,7 @@ public class ItemStateUpdaters {
         updaters.add(ItemStateUpdater_1_26_20.INSTANCE);
         updaters.add(ItemStateUpdater_1_26_40.INSTANCE);
         updaters.add(ItemStateUpdater_1_26_50.INSTANCE);
+        updaters.add(ItemStateUpdater_1_26_60.INSTANCE);
 
         var context = new ItemUpdaterContext();
         updaters.forEach(updater -> {

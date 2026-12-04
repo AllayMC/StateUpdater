@@ -95,4 +95,18 @@ class ItemStateUpdaterTest {
         assertEquals("minecraft:charcoal", resultShort.getString("Name"));
         assertEquals(0, resultShort.getShort("Damage"));
     }
+
+    @Test
+    void remap_meta_for_frostbite_spawn_egg() {
+        var result = ItemStateUpdaters.updateItemState(
+                NbtMap.builder()
+                        .putString("Name", "minecraft:spawn_egg")
+                        .putInt("Damage", 155)
+                        .build(),
+                ItemStateUpdater_1_26_60.INSTANCE.getVersion()
+        );
+
+        assertEquals("minecraft:frostbite_spawn_egg", result.getString("Name"));
+        assertEquals(0, result.getInt("Damage"));
+    }
 }
